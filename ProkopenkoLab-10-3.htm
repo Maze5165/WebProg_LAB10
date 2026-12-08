@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №10 — Grid Layout</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            font-family: Arial, sans-serif;
+            background-color: #2c3e50;
+        }
+        .wrapper {
+            display: grid;
+            gap: 3px;
+            padding: 3px;
+            width: 100%;
+            min-height: 100vh;
+        }
+        .block {
+            border: 1px solid #ffffff;
+            padding: 12px;
+            overflow: hidden;
+        }
+        .block h2, .block h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        .block p, .block li {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .block ul {
+            padding-left: 18px;
+        }
+        .block a {
+            color: inherit;
+            font-weight: bold;
+        }
+        .block-1 {
+            background-color: #4a90e2;
+            color: #ffffff;
+        }
+        .block-2 {
+            background-color: #50c8c6;
+            color: #1b2631;
+        }
+        .block-3 {
+            background-color: #f39c6b;
+            color: #1b2631;
+        }
+        .block-4 {
+            background-color: #f7d060;
+            color: #1b2631;
+        }
+        .block-5 {
+            background-color: #ec7063;
+            color: #ffffff;
+        }
+        .block-6 {
+            background-color: #7fb3d5;
+            color: #1b2631;
+        }
+        .block-7 {
+            background-color: #82e0aa;
+            color: #1b2631;
+        }
+        .block-8 {
+            background-color: #5d6d7e;
+            color: #ffffff;
+        }
+
+        @media (max-width: 499px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 500px) and (max-width: 749px) {
+            .wrapper {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .block-1, .block-8 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 750px) and (max-width: 949px) {
+            .wrapper {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .block-1, .block-7, .block-8 {
+                grid-column: span 3;
+            }
+            .block-5 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 950px) and (max-width: 1199px) {
+            .wrapper {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .block-1, .block-8 {
+                grid-column: span 4;
+            }
+            .block-6, .block-7 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .wrapper {
+                height: 100vh;
+                grid-template-columns: repeat(12, 1fr);
+                grid-template-rows: 1fr 2fr 3fr 1fr;
+            }
+            .block-1, .block-8 {
+                grid-column: span 12;
+            }
+            .block-2, .block-4, .block-5, .block-7 {
+                grid-column: span 3;
+            }
+            .block-3, .block-6 {
+                grid-column: span 6;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="block block-1">
+            <h2>Лабораторна робота №10 — Адаптивна розмітка (Grid Layout)</h2>
+            <p>Виконав: Ігор Прокопенко, студент 3-го курсу групи 303-ТН, спеціальність «Комп'ютерні науки».</p>
+        </div>
+        <div class="block block-2">
+            <h3>Навігація</h3>
+            <ul>
+                <li><a href="ProkopenkoLab-10-1.htm">Варіант 1: Float</a></li>
+                <li><a href="ProkopenkoLab-10-2.htm">Варіант 2: Flexbox</a></li>
+                <li><a href="ProkopenkoLab-10-3.htm">Варіант 3: Grid Layout</a></li>
+                <li><a href="ProkopenkoLab-02-1.htm">Про себе (Лаба №2)</a></li>
+                <li><a href="ProkopenkoLab-05-3.htm">Гіперпосилання (Лаба №5)</a></li>
+                <li><a href="ProkopenkoLab06-3.htm">Полтава (Лаба №6)</a></li>
+                <li><a href="ProkopenkoLab06-6.htm">Мої друзі (Лаба №6)</a></li>
+            </ul>
+        </div>
+        <div class="block block-3">
+            <h3>Про студента</h3>
+            <p>Навчаюся у Полтавській політехніці імені Юрія Кондратюка. Вивчаю сучасні веб-технології, побудову адаптивних інтерфейсів та серверну розробку.</p>
+        </div>
+        <div class="block block-4">
+            <h3>Мої хобі</h3>
+            <p>У вільний час займаюся відеомонтажем та програмуванням. Створюю динамічні відеоролики та розробляю навчальні веб-проєкти.</p>
+        </div>
+        <div class="block block-5">
+            <h3>Рідне місто — Полтава</h3>
+            <p>Полтава відома своєю історією та затишною архітектурою. Серед улюблених місць: Кругла площа, Корпусний сад, вулиця Соборності та Біла альтанка.</p>
+        </div>
+        <div class="block block-6">
+            <h3>Особливості верстки на CSS Grid Layout</h3>
+            <p>Технологія CSS Grid дозволяє керувати рядками та колонками одночасно через grid-template-columns і grid-template-rows. Відступ між комірками задається через gap: 3px, а пропорційні одиниці fr гарантують повне заповнення площі вікна браузера без зайвих розрахунків.</p>
+        </div>
+        <div class="block block-7">
+            <h3>Одногрупники</h3>
+            <p>Разом над практичними завданнями працюємо з одногрупниками: Олександром Коваленком, Максимом Бондаренком та Дмитром Шевченком.</p>
+        </div>
+        <div class="block block-8">
+            <p>Полтавська політехніка імені Юрія Кондратюка — Група 303-ТН — 2026 рік</p>
+        </div>
+    </div>
+</body>
+</html>

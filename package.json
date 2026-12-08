@@ -1,0 +1,12 @@
+{
+  "name": "prokopenko-lab10-server",
+  "version": "1.0.0",
+  "description": "Клієнт-серверний веб-додаток на Node.js та Express.js для лабораторної роботи №10",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
